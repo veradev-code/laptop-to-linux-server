@@ -1,0 +1,11 @@
+services:
+  monitor:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    # Reinicia el contenedor automáticamente tras cortes de energía o reinicios del servidor
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      # Persistencia de datos local para no perder configuración al actualizar
+      - ./data:/app/data
